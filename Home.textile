@@ -1,1 +1,317 @@
-Welcome to the quickdev wiki!
+#Quickdev16 Project Page
+
+<a href="http://www.flickr.com/photos/42153022@N05/3896252779/" title="pcb by quickdev16, on Flickr"><img src="http://farm3.static.flickr.com/2661/3896252779_0beb1f6ddc.jpg" width="40%"  alt="pcb" /></a>
+
+#Index
+<ul>
+<li>[[#About]]</li>
+<li>[[#Hardware]]</li>
+<li>[[#Software]]</li>
+<ul>
+<li>How to set up and use the upload client</li>
+<li>Firmware</li>
+<li>Debug Console</li>
+<li>Bootloader</li>
+<li>SNES Loader</li>
+<li>Build ucon64 from source</li>
+</ul>
+<li>[[#Tools]]</li>
+<ul>
+<li>qdinc</li>
+<li>qdips</li>
+</ul>
+<li>[[#Order]]</li>
+<li>[[#History]]</li>
+<li>[[#Project Links]]</li>
+<ul>
+<li>[www.optixx.org](http://www.optixx.org)</li>
+</ul>
+<li>[[#Media]]</li>
+<li>[[#Todolist]]</li>
+</ul>
+
+#About
+Quickdev16 is a developer cartridge for the Super Nintendo and it can be used to upload homebrew roms to the console. You can upload rom images up to the size of 16Mbit. Currently NTSC and PAL SNES consoles are supported by using a dedicated CIC chip on the Quickdev16 cartridge. Homebrew roms and games that depend on the save game feature or that use DSP chips are not supported by this release. You can connect the cartridge via usb to your computer and upload roms with a command line tool. Currently Linux,OS X and Windows software builds are available.
+
+<b>Important Note:</b> If you don't know how to use the comandline and just interested in runing games on your Super Nintendo, this isn't the right project for you. This is a developer tool and not a plug and play solution.
+
+#Hardware
+<strong>Features:
+</strong>
+<ul>
+<li>16 MBit SRAM for ROM storage</li>
+<li>ATmega644 MCU for housekeeping </li>
+<li>USB connection for ROM upload </li>
+<li>ucon64 software compatibel</li>
+<li>PAL/NTSC CICs are supported </li>
+<li>Lo/Hi ROM support</li>
+<li>Reset trigger and sniffer from cartridge possible</li>
+<li>AVR USB Bootloader for quick firmware updates</li>
+<li>Snes bootloader intro</li>
+<li>Snes powered, no power source needed</li>
+</ul>
+
+#Software
+The project consist of 4 different software components. The main software is the AVR based firmware and the second is a bootloader that lives on the cartridge for firmware updates. The firmware does the housekeeping for the rom upload and SNES controlling. There is a SNES based loader client compressed in the firmware that visualize the upload process. When the cartridge is inserted and the SNES is powered up, the loader will pop up and wait for a rom to be uploaded. The last component is the client that runs on the pc side to upload the rom.
+
+
+##How to set up and use the upload client
+You can easily download the pc side upload client and the drivers for various operating systems here.
+We mainly use [ucon64](http://ucon64.sourceforge.net/) as the upload tool for the Quickdev16. Currently we have a patched version working under Linux, OS X and Windows. We provide patched binary and source packages for ucon64 to get Quickdev16 working, just scroll down. Hopefully the Quickdev16 support will be included in the ucon64 mainline soon.
+
+Upload a rom:
+<pre>
+ucon64 -smc --port=usb --xquickdev16 rom.smc
+</pre>
+
+Windows users need to install  [libusb-win32](http://libusb-win32.sourceforge.net/) and also use the provided INF file to get the libusb with the quickdev16 driver working. You can choose a .msi installer package that provides the client and the driver information .inf/.cat files or download everything seperatly.
+Linux and Mac user need to install [libusb](http://www.libusb.org/), but no further drivers.
+
+Linux user should add an udev rule to  /lib/udev/rules.d/50-udev-default.rules  to avoid running ucon64 as root.
+<pre>
+SUBSYSTEM=="usb", ATTR{idVendor}=="16c0", ATTR{idProduct}=="05dd",MODE="0660", GROUP="plugdev".
+</pre>
+
+###Linux
+* Ucon64 Linux Binary [here](https://www.assembla.com/spaces/quickdev16/documents/a3ZsD0M4Kr3OPJeJe5aVNr/download/ucon64_linux_x86.gz)
+
+###OS X
+* Ucon64 OS X Binary [here](http://www.assembla.com/spaces/quickdev16/documents/bj3CUkM5Gr3OV0eJe5afGb/download/ucon64_osx_intel.gz)
+
+###Windows
+* Ucon64 Win32 MSI Package [here](https://www.assembla.com/spaces/quickdev16/documents/dfX27wM4Kr3OV0eJe5afGb/download/quickdev16.msi)
+* Ucon64 Win32 Binary [here](https://www.assembla.com/spaces/quickdev16/documents/cUgEx8M4Kr3OV0eJe5afGb/download/ucon64.exe_win32_x86.gz)
+* Ucon64 Win32 INF File [here](https://www.assembla.com/spaces/quickdev16/documents/beDtwiM4Or3OPJeJe5aVNr/download/quickdev16.inf)
+* Ucon64 Win32 CAT File [here](https://www.assembla.com/spaces/quickdev16/documents/bKg0raM4Or3OPJeJe5aVNr/download/quickdev16_x64.cat)
+
+
+##Firmware
+The Firmware is preinstalled but can be build with a normal [avr gcc](http://www.mikrocontroller.net/articles/AVR-GCC) toolchain, [libc](http://www.nongnu.org/avr-libc/) and [avrdude](http://www.nongnu.org/avrdude/). All the other dependencies are included in the git repos. The firmware uses the [vusb](http://www.obdev.at/products/vusb/index.html) library for the USB communication. So you need to have libusb installed on your computer to get things working. To flash a new firmware version, you can use the same USB connection as for the normal upload process.
+
+Build the firmware:
+<pre>
+git clone git://github.com/optixx/quickdev16.git
+cd quickdev/avr/usbload
+make all
+</pre>
+
+###Current stable firmware:
+
+[download](http://www.assembla.com/spaces/quickdev16/documents/d5l-riXxir3OqBeJe5afGb/download/main.hex)
+
+Upload the Firmware to Quickdev16:
+
+Carefully shorten the two "btldr en" pads in the backside of the quickdev16 and press the reset button on the PCB. You enter the bootloader as you can see by the led flashing at ~1hz. You have to flash the firmware within 20 seconds:
+<pre>
+avrdude -c usbasp -p atmega644 -U flash:w:main.hex:i
+</pre>
+
+###Debug Console
+You can connect to a serial terminal on the Quickdev16 to access the debug console. You need to build a cable for the header connector and connect RX and TX lines to your serial port.
+DON'T CONNECT YOUR NORMAL RS232 PORT TO THESE PINS, USE A 5V SERIAL LINE! Usally you would do this using a max232 based levelshifter since the Quickdev runs on 5v levels.
+
+###Debug Shell
+Via the debug termial you can access a little command shell which is useful to debug the firmware and get status infos about the Quickdev16. Currently these commands are implemented in the shell:
+
+<pre>
+"DUMP   0x00 0xff"  - Sram memory hexdump
+"CRC    0x00 0xff"  - Sram memory crc check
+"EXIT"              - Leave the application and restart the AVR
+"RESET"             - Send reset to SNES
+"IRQ"               - Send cart IRQ to SNES
+"AVR"               - Switch memory bus to AVR side
+"SNES"              - Switch memory bus to SNES side
+"LOROM"             - Set LOROM
+"HIROM"             - Set HIROM
+"WR     1"          - Allow WR from SNES
+"SHMWR  1 1"        - Write to sharedmem
+"SHMSAVE"           - Backup sharedmem region
+"SHMRESTORE"        - Restore sharedmem region
+"LOADER"            - Start SNES loader
+"RECONNECT"         - Do an usb reconnect
+"STATUS"            - Print Quickdeb16 status flags
+"HELP"              - This
+
+
+</pre>
+
+##Bootloader
+The Bootloader is also preinstalled on the AVR. There should be no reason to change the bootloader. Nevertheless, if you have to do so, all required sources and commands are in the git repos. You will need a compatbile ISP programmer [(for example usbasp)](http://www.fischl.de/usbasp/) to upload the bootloader image to the AVR. Please be careful with the fuse settings and don't mess around, otherwise you can render your mcpu useless and have to replace the chip yourself.
+
+Build the bootloader:
+<pre>
+git clone git://github.com/optixx/quickdev16.git
+cd quickdev/avr/bootloader
+make all
+avrdude -u -p m644  -c usbasp -U flash:w:bootloader.hex
+</pre>
+
+##SNES Loader
+The loader is included in the firmware of the AVR. When you turn on the SNES, the microcontroller extracts the small loader-rom into the cartridge RAM that is mapped into the SNES addressspace. It copies itself to SNES’s WRAM and jumps into it. So the cartridge RAM is unaccessed and we can safely switch back to the AVR mode to push the real payload rom onto the cartridge. We are also working on a shared memory function so that we can use the cartridge RAM to exchange infomation between the AVR and the SNES. This will be used to display a proper Progressbar while uploading a rom. The loader is done in assembler using [wla-dx](http://www.villehelin.com/wla.html).
+
+##Build ucon64 from source
+
+###Linux
+To build the patched version of ucon64 for Linux you will need a normal gcc toolchain, [git](http://git-scm.com/) and [libusb](http://www.libusb.org/). Using debian or ubuntu you can install the needed packages via you packetmanger.
+
+Install packages:
+<pre>
+sudo aptitude install libusb-dev git git-core build-essential
+</pre>
+
+Compile ucon64:
+<pre>
+git clone git://github.com/optixx/quickdev16.git
+cd /quickdev16/tools/ucon64/src
+./configure --with-libusb --disable-discmage
+make all
+</pre>
+
+
+###OS X
+To build the patched version of ucon64 for OS X you will need a the [Mac Developer Tools](http://developer.apple.com/Tools/), [git](http://git-scm.com/) and [libusb](http://www.libusb.org/). You can use  [macports](http://www.macports.org/) to install the needed packages.
+
+Install packages:
+<pre>
+sudo port install libusb git
+</pre>
+
+Compile ucon64:
+<pre>
+git clone git://github.com/optixx/quickdev16.git
+cd /quickdev16/tools/ucon64/src
+export CFLAGS="-I/opt/local/include"
+export LDFLAGS="-L/opt/local/lib"
+./configure --with-libusb --disable-discmage
+make all
+</pre>
+
+###Windows
+To build the patched version of ucon64 for Windows you will need a normal gcc toolchain, [msysgit](http://code.google.com/p/msysgit/) and [libusb-win32](http://libusb-win32.sourceforge.net/). You can use  [minGW] (http://www.mingw.org/) as a compiler toolchain and [msys](http://www.mingw.org/wiki/MSYS) as build enviroment shell.
+
+Refer to the project pages of minGW and msys for installation details of the packages. You have to make sure that usb.h and libusb.a get included in the minGW path. The quickest solution is to copy the files over from the libusb installation folder. It you be possible to do this via ENV vars, but I couldn't get this working.
+
+Compile ucon64:
+<pre>
+git clone git://github.com/optixx/quickdev16.git
+cd /quickdev16/tools/ucon64/src
+./configure --with-libusb --disable-discmage
+make all
+</pre>
+
+#Tools
+##qdinc
+Qdinc is a partial uploader that is useful for developers. Normally you work on a snes project and you keep uploading yours builds for testing purpose on the orginal hardware.
+So qdinc can be used with the normal Quickdev16 vanilla firmware. First you do a full upload. After changing and rebuilding your project, qdinc only uploads the resulting diff of the binary. This normally reduces the upload time by a magnitude. Thanks to jix for contributing this tool.
+
+Compile qdinc:
+<pre>
+git clone git://github.com/optixx/quickdev16.git
+cd /quickdev16/tools/qdinc
+make
+</pre>
+
+Do an inital upload:
+<pre>
+qdinc -i rom.smc
+</pre>
+Partial upload after you rebuild your project:
+<pre>
+qdinc rom.smc
+</pre>
+Skip backup headers:
+<pre>
+qdinc -s rom.smc
+</pre>
+Force Hirom mode:
+<pre>
+qdinc -h rom.smc
+</pre>
+
+##qdips
+Qdips is a ips live patching tool. Thanks to gilligan for contributing this tool.
+
+Compile qdips:
+<pre>
+git clone git://github.com/optixx/quickdev16.git
+cd /quickdev16/tools/qdips
+make
+</pre>
+
+Send ips patch file:
+<pre>
+qdips patchfile.ips
+</pre>
+Force Hirom mode:
+<pre>
+qdips -h patchfile.ips
+</pre>
+
+#Order
+You can order an assembled and tested cartridge with a CIC for your region from us. Drop a mail to david at optixx.org if you are interested.
+The prices will be:
+Europe: 80 Euros incl. CIC Chip and shipping.
+International: 120 USD incl. CIC Chip and international shipping.
+
+
+#History
+
+## First working POC
+<a href="http://www.flickr.com/photos/42153022@N05/3889804122/"><img src="http://farm3.static.flickr.com/2570/3889804122_608d839788_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889009345/"><img src="http://farm4.static.flickr.com/3509/3889009345_f53ea524af_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889805328/"><img src="http://farm4.static.flickr.com/3481/3889805328_20a957c78f_m.jpg" /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889010533/"><img src="http://farm3.static.flickr.com/2535/3889010533_1d4fcfa9b2_m.jpg" /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889008689/"><img src="http://farm3.static.flickr.com/2503/3889008689_f57c2dc80d_m.jpg" /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889806122/"><img src="http://farm3.static.flickr.com/2428/3889806122_b10b47f21e_m.jpg" /></a>
+
+We used my STK500 to host the cpu which was attached to a breadborad holding 512KB Sram and counters for the memory addressing.
+Plugged a multigame adapter into the SNES to piggyback a CIC circuit and re-routed the address and data lines to the breadboard.
+
+## First Prototype PCB
+
+<a href="http://www.flickr.com/photos/42153022@N05/3889016555/"><img src="http://farm3.static.flickr.com/2556/3889016555_ec63a28aa3_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889014357/"><img src="http://farm3.static.flickr.com/2540/3889014357_9ace13a4a5_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889808360/"><img src="http://farm3.static.flickr.com/2643/3889808360_7c662bdd0c_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889807788/"><img src="http://farm4.static.flickr.com/3481/3889807788_0c40cae330_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3936696984/"><img src="http://farm3.static.flickr.com/2635/3936696984_0f356be271_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889807318/"><img src="http://farm3.static.flickr.com/2572/3889807318_23830e3785_m.jpg"  /></a>
+
+
+
+PCB Prototype produced by [pcbpool](http://pcb-pool.com). Using 32Mbit Sram, AVR 644 and a FTDI for a debug console.
+
+## Version 2.6 Seeedstudio
+
+
+<a href="http://www.flickr.com/photos/42153022@N05/3889810810/"><img src="http://farm3.static.flickr.com/2521/3889810810_5b90bbcd69_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3889016861/"><img src="http://farm4.static.flickr.com/3428/3889016861_2eb10dd91e_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3896252779/"><img src="http://farm3.static.flickr.com/2661/3896252779_0beb1f6ddc_m.jpg"  /></a>
+<a href="http://www.flickr.com/photos/42153022@N05/3896252981/"><img src="http://farm3.static.flickr.com/2479/3896252981_e50f5d7cb3_m.jpg"  /></a>
+
+feature improved PCB Batch produced by [seeedstudio](http://www.seeedstudio.com/), using 16Mbit Sram and an AVR 644.
+
+## Version 2.6 SNES loader
+
+<object type="application/x-shockwave-flash" width="400" height="250" data="http://www.flickr.com/apps/video/stewart.swf?v=71377" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"> <param name="flashvars" value="intl_lang=en-us&photo_secret=4411ea3212&photo_id=3889167983"></param> <param name="movie" value="http://www.flickr.com/apps/video/stewart.swf?v=71377"></param> <param name="bgcolor" value="#000000"></param> <param name="allowFullScreen" value="true"></param><embed type="application/x-shockwave-flash" src="http://www.flickr.com/apps/video/stewart.swf?v=71377" bgcolor="#000000" allowfullscreen="true" flashvars="intl_lang=en-us&photo_secret=4411ea3212&photo_id=3889167983" height="250" width="400"></embed></object>
+
+## Version 2.6 Reset button test
+
+<object type="application/x-shockwave-flash" width="400" height="300" data="http://www.flickr.com/apps/video/stewart.swf?v=71377" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"> <param name="flashvars" value="intl_lang=en-us&photo_secret=123df644f9&photo_id=3889949870"></param> <param name="movie" value="http://www.flickr.com/apps/video/stewart.swf?v=71377"></param> <param name="bgcolor" value="#000000"></param> <param name="allowFullScreen" value="true"></param><embed type="application/x-shockwave-flash" src="http://www.flickr.com/apps/video/stewart.swf?v=71377" bgcolor="#000000" allowfullscreen="true" flashvars="intl_lang=en-us&photo_secret=123df644f9&photo_id=3889949870" height="300" width="400"></embed></object>
+
+
+See the older wiki pages and go thru the development [[History]] of this project. There you will find more SNES relevant resource.
+
+#Project Links
+* [optixx blog](http://www.optixx.org)
+* [d4s webpage](http://dforce3000.de/)
+* [github](http://github.com/optixx/quickdev16/tree/master)
+
+
+See the complete [[Links]] page for all kinds of SNES development related topics.
+
+#Media
+* [youtube videos ](http://www.youtube.com/user/snesram)
+* [flickr stream ](http://www.flickr.com/photos/42153022@N05/)
+
+#Todolist
+See the current [[todo]] list of the project

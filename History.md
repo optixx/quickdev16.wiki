@@ -1,0 +1,3 @@
+We used a STK500 to host the cpu which was attached to a breadborad holding 512KB Sram and counters for the memory addressing. Plugged a multigame adapter into the SNES to piggyback a CIC circuit and re-routed the address and data lines to the breadboard. I will mess of wires...
+
+

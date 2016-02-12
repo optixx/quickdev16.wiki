@@ -3,3 +3,10 @@ Quickdev16 is a developer cartridge for the Super Nintendo and it can be used to
 <b>Important Note:</b> If you don't know how to use the comandline and just interested in runing games on your Super Nintendo, this isn't the right project for you. This is a developer tool and not a plug and play solution.
 
 * [Hardware](https://github.com/optixx/quickdev16/wiki/Hardware)
+* [Software](https://github.com/optixx/quickdev16/wiki/Software)
+  * How to set up and use the upload client
+  * Firmware
+  * Debug Console
+  * Bootloader
+  * SNES Loader
+  * How to build ucon64

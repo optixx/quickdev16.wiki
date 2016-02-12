@@ -10,7 +10,6 @@ Quickdev16 is a developer cartridge for the Super Nintendo and it can be used to
   * Bootloader
   * SNES Loader
   * How to build ucon64
-
 * [Tools](https://github.com/optixx/quickdev16/wiki/Tools)
   * qdinc
   * qdips

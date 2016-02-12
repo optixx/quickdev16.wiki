@@ -5,7 +5,7 @@
 * ATmega644 MCU for housekeeping 
 * USB connection for ROM upload 
 * AVR USB Bootloader for quick firmware updates
-* SNES Bootloader Menu
+* SNES Loader 
 * SNES powered, no power source needed
 * PAL/NTSC CICs are supported 
 * Lo/Hi ROM support

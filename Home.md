@@ -16,7 +16,6 @@ Quickdev16 is a development cartridge for the Super Nintendo. It can be used to 
   * qdips
 * [Firmware](https://github.com/optixx/quickdev16/wiki/Firmware)
   * Firmware
-  * Debug Console
   * Bootloader
   * SNES Loader
 * [Order](https://github.com/optixx/quickdev16/wiki/Order)

@@ -1,6 +1,13 @@
-**Software**
+The project consist of 4 different software components. 
 
-The project consist of 4 different software components. The main software is the AVR based firmware and the second is a bootloader that lives on the cartridge for firmware updates. The firmware does the housekeeping for the rom upload and SNES controlling. There is a SNES based loader client compressed in the AVR firmware that visualize the upload process. When the cartridge is inserted and the SNES is powered up, the loader will pop up and wait for a rom to be uploaded. The last component is the upload client that runs on the pc side to upload the rom.
+- AVR Firmware
+- AVR Bootloader
+- Snes Loader
+- Upload client
+
+The main software is the AVR based firmware and the second is a bootloader that lives on the cartridge for firmware updates. The firmware does the housekeeping for the rom upload and SNES controlling. There is a SNES based loader client compressed in the AVR firmware that visualize the upload process. When the cartridge is inserted and the SNES is powered up, the loader will pop up and wait for a rom to be uploaded. The last component is the upload client that runs on the pc side to upload the rom.
+
+
 
 **Install upload client**
 

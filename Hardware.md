@@ -1,13 +1,14 @@
 **Hardware**
 
 
-* 16 MBit SRAM for ROM storage
 * ATmega644 MCU for housekeeping 
+* 16 MBit SRAM for ROM storage
+* Uses V-USB
 * USB connection for ROM upload 
-* AVR USB Bootloader for quick firmware updates
-* SNES Loader 
+* AVR USB Bootloader for quick firmware updates via USB
 * SNES powered, no power source needed
 * PAL/NTSC CICs are supported 
 * Lo/Hi ROM support
+* SNES Loader with progressbar
 * Reset trigger and sniffer from cartridge possible
-* ucon64 software compatibel
+* Supported by ucon64 

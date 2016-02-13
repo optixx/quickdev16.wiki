@@ -1,4 +1,4 @@
-<a href="http://www.flickr.com/photos/42153022@N05/3896252779/" title="pcb by quickdev16, on Flickr"><img src="http://farm3.static.flickr.com/2661/3896252779_0beb1f6ddc.jpg" width="40%"  alt="pcb" /></a>
+![](https://raw.githubusercontent.com/optixx/quickdev16/master/files/images/quickdev_final.jpg)
 
 Quickdev16 is a development cartridge for the Super Nintendo. It can be used to upload homebrew roms to the SNES. You can upload rom images up to the size of 16Mbit. Currently NTSC and PAL SNES consoles are supported by using a dedicated CIC chip on the Quickdev16 cartridge. Homebrew roms and games that depend on the save game feature or that use DSP chips are not supported by this release. You connect the cartridge via an usb cable to your computer and upload roms with a command line tool. The software supports Linux,OS X and Windows.
 

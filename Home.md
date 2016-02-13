@@ -21,6 +21,7 @@ Quickdev16 is a development cartridge for the Super Nintendo. It can be used to 
 * [Files](https://github.com/optixx/quickdev16/tree/master/files)
 * [Links](https://github.com/optixx/quickdev16/wiki/Links)
 * [History](https://github.com/optixx/quickdev16/wiki/History)
+* [Pictures](https://www.flickr.com/photos/42153022@N05)
 * [Order](https://github.com/optixx/quickdev16/wiki/Order)
 
 **Important Note:** If you don't know how to use the comandline and just interested in runing games on your Super Nintendo, this isn't the right project for you. This is a developer tool and not a plug and play solution.

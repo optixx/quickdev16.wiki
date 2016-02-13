@@ -1,5 +1,4 @@
-**Hardware**
-
+Overview of the Quickdev16 hardware and features
 
 * ATmega644 MCU for housekeeping 
 * 16 MBit SRAM for ROM storage

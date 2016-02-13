@@ -9,7 +9,7 @@ The main software is the AVR based firmware and the second is a bootloader that 
 
 
 
-**Install upload client**
+**Install Upload Client**
 
 We mainly use [ucon64](http://ucon64.sourceforge.net/) as the upload tool for the Quickdev16. Since version 2.0.1 [ucon64](http://ucon64.sourceforge.net/) has official Quickdev16 support. You can easily build it form source for OS X and Linux. Or just grab the [binary downloads](http://ucon64.sourceforge.net/#ucon64). Its recommend for windows users to use the binary version from the ucon64 website.
 
@@ -72,7 +72,7 @@ Once you installed the ucon64 binary version you need to install the USB driver 
 
 
 
-**Upload rom file**
+**Upload Rom File**
 
 Once the USB works and is connected you can use ucon64 to upload your rom.
 

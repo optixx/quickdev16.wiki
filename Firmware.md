@@ -22,3 +22,8 @@ To enable the firmware update mode on the Quickdev,  just press the reset button
 ```
 avrdude -c usbasp -p atmega644 -U flash:w:main.hex:i
 ```
+
+
+**SNES Loader**
+
+The [loader](https://github.com/optixx/quickdev16/tree/master/snes/qd16) is included in the firmware of the AVR. When you turn on the SNES, the microcontroller extracts the small loader-rom into the cartridge RAM that is mapped into the SNES addressspace. It copies itself to SNES’s WRAM and jumps into it. So the cartridge RAM is unaccessed and we can safely switch back to the AVR mode to push the real payload rom onto the cartridge. We are also working on a shared memory function so that we can use the cartridge RAM to exchange infomation between the AVR and the SNES. This will be used to display a proper Progressbar while uploading a rom. The loader is done in assembler using [wla-dx](http://www.villehelin.com/wla.html).

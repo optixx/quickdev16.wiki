@@ -1,4 +1,4 @@
-**Proof of concept**
+**Proof Of Concept**
 
 One sunday afternoon we started playing with the idea of running a SNES rom from an SRAM. First we built a little rom dumper pcb and test software to verify the our address counter logic we needed to use to spare address lines. Otherwise we would have never managed to use an AVR, which lags that kind of number of IOs such a projects needs. We started with using an STK500 to host the cpu which was attached to a breadboard holding on 512KB SRAM and the counters for the memory addressing. On the SNES side we plugged a multigame adapter into the SNES to piggyback a CIC circuit and re-routed the address and data lines to the breadboard. That was a real mess of wires...We wrote a little SNES rom, displaying a Mario sprite. Uploaded the rom file and used an actual hardware switch to give controll about the buses from AVR to the snes.
 

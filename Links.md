@@ -3,7 +3,8 @@
 - [optixx blog](http://optixx.org/)
 - [d4s webpage](http://dforce3000.de/)
 - [github](https://github.com/optixx/quickdev16/)
-
+- [youtube videos ](http://www.youtube.com/user/snesram)
+- [flickr stream ](http://www.flickr.com/photos/42153022@N05/)
 
 **SNES Development**
 - [NesDev](http://nesdev.parodius.com/)

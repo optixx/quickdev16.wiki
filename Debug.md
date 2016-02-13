@@ -1,4 +1,4 @@
-**Console**
+**Serial Console**
 
 You can connect to a serial terminal on the Quickdev16 to access the debug console. You need to build a cable for the header connector and connect RX and TX lines to your serial port. DON'T CONNECT YOUR NORMAL RS232 PORT TO THESE PINS, USE A 5V SERIAL LINE! Best partice would be to use a max232 based levelshifter since the Quickdev16 runs on 5v levels. Once you have the cable built and conncected you use a terminal programm to connect.
 
@@ -15,7 +15,7 @@ Or a GUI like [Serial](https://www.decisivetactics.com/products/serial/)
 
 ![](https://raw.githubusercontent.com/optixx/quickdev16/master/files/images/debug_serial.png)
 
-**Shell**
+**Builtin Shell**
 
 Once you are connected via serial you can access a little command shell which is useful to debug the firmware and get status infos about the Quickdev16. Currently these commands are implemented in the shell:
 

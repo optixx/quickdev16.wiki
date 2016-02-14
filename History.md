@@ -1,6 +1,19 @@
+**The Idea**
+
+One sunday afternoon we started playing with the idea building a developer cartridge for the SNES. The basic idea was to upload the rom image to an SRAM and connect the SRAM to the SNES address and data bus. 
+ 
+To understand of how the SNES workds we started with building a rom dumper. We actually used a self build FTDI based JTAG adapter that was lying around.  Connected  the 8 bit port A of the FTDI to the data bus of the ROM and used the port B to drive a counter. 
+
+![Dumper](http://farm4.static.flickr.com/3469/3889011447_55b5c1d05b_m.jpg)
+
+At the same time we did some research what kind of cartridges were used in the wild for the SNES. To get an better idea how addressing of the different cartridges worked.
+So we ordered a couple of SNES games on ebay and analysed the [PCBs](https://github.com/optixx/quickdev16/wiki/Cartridges) 
+
+
 **Proof Of Concept**
 
-One sunday afternoon we started playing with the idea of running a SNES rom from an SRAM. First we built a little rom dumper pcb and test software to verify the our address counter logic we needed to use to spare address lines. Otherwise we would have never managed to use an AVR, which lags that kind of number of IOs such a projects needs. We started with using an STK500 to host the cpu which was attached to a breadboard holding on 512KB SRAM and the counters for the memory addressing. On the SNES side we plugged a multigame adapter into the SNES to piggyback a CIC circuit and re-routed the address and data lines to the breadboard. That was a real mess of wires...We wrote a little SNES rom, displaying a Mario sprite. Uploaded the rom file and used an actual hardware switch to give controll about the buses from AVR to the snes.
+Next step would be to run a small rom image from a single SRAM chip. We figured that we need an address counter logic to save IOs. Otherwise we would have never managed to use an AVR, which lags that kind of number of IOs  for such a projects.
+We started with using an STK500 to host the cpu which was attached to a breadboard holding on 512KB SRAM and the counters for the memory addressing. On the SNES side we plugged a multigame adapter into the SNES to piggyback a CIC circuit and re-routed the address and data lines to the breadboard. That was a real mess of wires...We wrote a little SNES rom, displaying a Mario sprite. Uploaded the rom file and used an actual hardware switch to give controll about the buses from AVR to the snes.
 
 
 

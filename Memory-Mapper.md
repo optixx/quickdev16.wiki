@@ -9,7 +9,7 @@ StaticRAM  oam(544);
 StaticRAM  cgram(512);
 ```
 
-**LoRom**
+**Lo Rom**
 
 ```
 Cartridge::LoROM: 
@@ -18,7 +18,7 @@ map(MapLinear, 0x80, 0xff, 0x8000, 0xffff, memory::cartrom);
 map_generic_sram();
 ```
 
-**HiRom
+**Hi Rom**
 
 ```
 Cartridge::HiROM:

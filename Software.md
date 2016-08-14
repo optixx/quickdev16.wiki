@@ -19,11 +19,6 @@ Plug the Quickdev16 into the SNES and power it on. Connect the Quickdev16 via an
 **Linux** 
 
 If you want to compile ucon64 from source you need to install [libusb](http://www.libusb.org/).
-
-```
-brew install libusb
-```
-
 To compile ucon64 form source just
 
 ```
@@ -50,12 +45,18 @@ Bus 020 Device 008: ID 16c0:05dd 16c0 QUICKDEV16
 **OS X**
 
 If you want to compile ucon64 from source you need to install [libusb](http://www.libusb.org/).
-To compile ucon64 form source just
+```
+brew install libusb
+```
 
+To compile ucon64 form source just
 ```
 tar -xzvf ucon64-2.0.1-src.tar.gz
 cd ucon64-2.0.1-src/src
+CFLAGS=$(libusb-config --cflags) 
+LDFLAGS=$(libusb-config --libs) 
 ./configure --with-libusb
+
 make
 ```
 On OS X `system_profiler SPUSBDataType` hould show something like this

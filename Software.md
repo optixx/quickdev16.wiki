@@ -29,7 +29,9 @@ To compile ucon64 form source just
 ```
 tar -xzvf ucon64-2.0.2-src.tar.gz
 cd ucon64-2.0.2-src/src
-CFLAGS=$(libusb-config --cflags) LDFLAGS=$(libusb-config --libs) ./configure --with-libusb
+CFLAGS=$(libusb-config --cflags) 
+LDFLAGS=$(libusb-config --libs) 
+./configure --with-libusb
 make
 ```
 

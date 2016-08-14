@@ -19,12 +19,17 @@ Plug the Quickdev16 into the SNES and power it on. Connect the Quickdev16 via an
 **Linux** 
 
 If you want to compile ucon64 from source you need to install [libusb](http://www.libusb.org/).
+
+```
+brew install libusb
+```
+
 To compile ucon64 form source just
 
 ```
 tar -xzvf ucon64-2.0.2-src.tar.gz
 cd ucon64-2.0.2-src/src
-./configure --with-libusb
+CFLAGS=$(libusb-config --cflags) LDFLAGS=$(libusb-config --libs) ./configure --with-libusb
 make
 ```
 

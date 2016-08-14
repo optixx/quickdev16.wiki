@@ -77,7 +77,7 @@ Once you installed the ucon64 binary version you need to install the USB driver 
 Once the USB works and is connected you can use ucon64 to upload your rom.
 
 ```
-ucon64 -xqd16 rom.smc
+ucon64 --xqd16 rom.smc
 ```
 
 

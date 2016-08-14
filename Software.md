@@ -22,8 +22,8 @@ If you want to compile ucon64 from source you need to install [libusb](http://ww
 To compile ucon64 form source just
 
 ```
-tar -xzvf ucon64-2.0.1-src.tar.gz
-cd ucon64-2.0.1-src/src
+tar -xzvf ucon64-2.0.2-src.tar.gz
+cd ucon64-2.0.2-src/src
 ./configure --with-libusb
 make
 ```

@@ -74,7 +74,7 @@ Once you installed the ucon64 binary version you need to install the USB driver 
 
 **Upload Rom File**
 
-Once the USB works and is connected you can use ucon64 to upload your rom.
+Connect your Quickdev16 via a mini USB cable  and the use ucon64 to upload a rom.
 
 ```
 ucon64 --xqd16 rom.smc
